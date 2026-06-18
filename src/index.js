@@ -5,3 +5,4 @@ export { withFeatureToggles } from './with-feature-toggles';
 export { FeatureTogglesContext } from './context';
 export { withFeatures } from './with-features';
 export { useFeatures } from './use-features';
+export { default as normalizeFeatures } from './normalize-features';
