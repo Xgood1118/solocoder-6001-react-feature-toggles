@@ -4,23 +4,24 @@ import { Consumer } from './context';
 
 const noop = () => null;
 
-const checkGroupActive = (group, featureNames, groups) => {
-  if (!group) return true;
-  const groupNames = Array.isArray(group) ? group : [group];
-  return groupNames.every(g => {
-    const members = groups[g] || [];
-    return members.some(name => featureNames.includes(name));
-  });
-};
-
-const checkNameActive = (name, featureNames) => {
-  if (!name) return true;
-  return featureNames.includes(name);
-};
-
 const isFeatureActive = ({ name, group, featureNames, groups }) => {
   if (!name && !group) return false;
-  return checkNameActive(name, featureNames) && checkGroupActive(group, featureNames, groups);
+
+  let nameActive = false;
+  if (name) {
+    nameActive = featureNames.includes(name);
+  }
+
+  let groupActive = false;
+  if (group) {
+    const groupNames = Array.isArray(group) ? group : [group];
+    groupActive = groupNames.every(g => {
+      const members = groups[g] || [];
+      return members.some(m => featureNames.includes(m));
+    });
+  }
+
+  return nameActive || groupActive;
 };
 
 const FeatureInner = ({
